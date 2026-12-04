@@ -3,7 +3,7 @@ import { LocationAccessHelp } from "../features/submission/LocationAccessHelp";
 import type { Content } from "../cms";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ArrowRight, Camera, Check, CheckCircle2, ChevronRight, ImagePlus, MapPin, MessageCircle, Plus, ShieldCheck } from "lucide-react";
-import { nameOf, type Experience, type Facts, type Session } from "../api";
+import { nameOf, conversationMessageLimit, type Experience, type Facts, type Session } from "../api";
 import type { JourneyHost } from "../channels/journeyHost";
 import { useSubmissionJourney } from "../features/submission/useSubmissionJourney";
 import { CentreCard, LeaveDialog, MobileHeader, MobileNotice } from "./MobilePrimitives";
@@ -59,7 +59,7 @@ export function MobileSubmissionJourney({ session, experience, host, code, onExi
       {help ? <section className="mobile-help">
         <span className="mobile-eyebrow">A little guidance</span><h1>How can we help?</h1><p>Ask about this submission or request a correction. You’ll review changes before submitting.</p>
         <div className="mobile-messages" aria-live="polite">{journey.messages.map((item, index) => <p key={index} className={item.role}><small>{item.role === "user" ? "You" : "Circa"}</small>{item.text}</p>)}</div>
-        <form onSubmit={async event => { event.preventDefault(); const text = message; if (await journey.send(text)) setMessage(""); }}><label>Your question<textarea aria-label="Message Circa assistant" rows={3} maxLength={1500} value={message} onChange={event => setMessage(event.target.value)} disabled={!!busy}/></label><button className="mobile-primary" disabled={!!busy || !message.trim()}>Send message <ArrowRight size={18}/></button></form>
+        <form onSubmit={async event => { event.preventDefault(); const text = message; if (await journey.send(text)) setMessage(""); }}><label>Your question<textarea aria-label="Message Circa assistant" rows={3} maxLength={conversationMessageLimit(experience)} value={message} onChange={event => setMessage(event.target.value)} disabled={!!busy}/></label><button className="mobile-primary" disabled={!!busy || !message.trim()}>Send message <ArrowRight size={18}/></button></form>
         <button className="mobile-text" onClick={() => setHelp(false)}>Back to your item</button>
       </section> : browsingCentres ? <MobileCentres experience={experience} host={host} onStart={() => setBrowsingCentres(false)}/> : <>
         {step === "centre" && <>

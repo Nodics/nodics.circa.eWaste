@@ -145,6 +145,7 @@ it('uses Telegram navigation without a second header and keeps help accessible',
   expect(screen.queryByText('Recycle an item')).not.toBeInTheDocument();
   expect(screen.getByRole('navigation', { name: 'Submission progress' })).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Get help' }));
+  expect(screen.getByLabelText('Message Circa assistant')).toHaveAttribute('maxlength', '1500');
   expect(screen.getByRole('heading', { name: 'How can we help?' })).toBeInTheDocument();
   act(() => nativeBack());
   expect(screen.queryByRole('heading', { name: 'How can we help?' })).not.toBeInTheDocument();

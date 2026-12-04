@@ -12,12 +12,16 @@ vi.mock("@vitejs/plugin-react", () => ({
 }));
 
 /** Evaluates the real configuration without reading deployment environment files or starting Vite. */
-async function proxies(environment: Record<string, string> = {}) {
+async function serverConfiguration(environment: Record<string, string> = {}) {
   vi.mocked(loadEnv).mockReturnValue(environment);
   if (typeof configure !== "function")
     throw new Error("Expected Vite configuration factory");
   const config = await configure({ command: "serve", mode: "test" });
-  return config.server?.proxy || {};
+  return config.server;
+}
+
+async function proxies(environment: Record<string, string> = {}) {
+  return (await serverConfiguration(environment))?.proxy || {};
 }
 
 /** Resolves these literal prefixes in Vite's first-match order without opening a proxy connection. */
@@ -91,3 +95,20 @@ it.each(deploymentOverrides)("preserves independent deployment overrides: %j", a
     target: environment.VITE_CIRCA_BACKEND_PROXY_TARGET ?? "http://127.0.0.1:4370",
   });
 });
+
+it("uses the eWaste snapshot and honors the shared Telegram deployment origin", async () => {
+  const defaultHost = "telegram-circa-local.nodics.dev";
+  expect((await serverConfiguration())?.allowedHosts).toContain(defaultHost);
+  const overridden = await serverConfiguration({ VITE_CIRCA_TELEGRAM_ORIGIN: "https://circa-preview.example.test:8443" });
+  expect(overridden?.allowedHosts).toContain("circa-preview.example.test");
+  expect(overridden?.allowedHosts).not.toContain(defaultHost);
+});
+
+it.each(["not-an-origin", "https://.example.test", "https://circa-preview.example.test/telegram"])(
+  "rejects an invalid Telegram origin: %s",
+  async (origin) => {
+    await expect(serverConfiguration({ VITE_CIRCA_TELEGRAM_ORIGIN: origin })).rejects.toThrow(
+      "VITE_CIRCA_TELEGRAM_ORIGIN must be an exact HTTP(S) origin",
+    );
+  },
+);

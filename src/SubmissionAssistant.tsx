@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import {
   nameOf,
+  conversationMessageLimit,
   type Centre,
   type Experience,
   type Facts,
@@ -490,7 +491,7 @@ export function SubmissionAssistant({
               <input
                 aria-label="Message Circa assistant"
                 placeholder="Ask a question or correct a detail…"
-                maxLength={1500}
+                maxLength={conversationMessageLimit(experience)}
                 value={input}
                 disabled={!!busy}
                 onChange={(e) => setInput(e.target.value)}

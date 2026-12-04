@@ -312,6 +312,7 @@ export type Experience = {
     contractVersion: number;
     arrivalRadiusMetres: number;
     maximumPositionAgeMs: number;
+    conversationMaximumCharacters?: number;
     maximumAccuracyMetres?: number;
     captureTimeoutMs: number;
   };
@@ -324,6 +325,11 @@ export type Experience = {
   itemTypes: ItemType[];
   centres: Centre[];
 };
+// Earlier journey responses omitted the field and accepted 1,500 characters.
+export function conversationMessageLimit(experience?: Experience | null): number {
+  return experience?.journey?.conversationMaximumCharacters ?? 1500;
+}
+
 export type Account = {
   customer: { code: string; loginId: string };
   submissions: Submission[];

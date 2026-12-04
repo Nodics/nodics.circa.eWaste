@@ -1,0 +1,8 @@
+{
+  "name": "VITE_CIRCA_PORT",
+  "fallback": 3600,
+  "telegramOrigin": {
+    "name": "VITE_CIRCA_TELEGRAM_ORIGIN",
+    "fallback": "https://telegram-circa-local.nodics.dev"
+  }
+}

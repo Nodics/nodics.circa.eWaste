@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { afterEach, expect, it, vi } from "vitest";
 import type { UserConfigFnObject, ProxyOptions } from "vite";
-import config from "../vite.config";
+import config, { loadBrowserTls } from "../vite.config";
 afterEach(() => vi.unstubAllEnvs());
 const modules = ["cart", "checkoutCore", "digitalCore", "bidding", "order"];
 it("routes shared Commerce paths before the Waste fallback and honors the explicit target", () => {
@@ -26,4 +26,11 @@ it("Docker uses exact Commerce prefixes and retains API protection from the stat
   for (const name of modules) expect(source).toContain(`location ^~ /nodics/${name}/ { set $upstream "host.docker.internal:5350";`);
   expect(source).toContain('location ^~ /nodics/ { set $upstream "host.docker.internal:5370";');
   expect(source).toContain('location ^~ /nodics/backoffice/ { set $upstream "host.docker.internal:5300";');
+});
+
+it("uses the existing pair of private Nodics TLS launch paths", () => {
+  expect(loadBrowserTls({})).toBeUndefined();
+  expect(() => loadBrowserTls({ NODICS_HTTPS_CERT_FILE: "/private/test.crt" })).toThrow(
+    "Supply both Nodics HTTPS launch paths",
+  );
 });

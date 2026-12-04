@@ -14,6 +14,7 @@ vi.mock("./CollectionMap", () => ({
   CollectionMap: () => <div aria-label="Collection centre map">Map</div>,
 }));
 const experience = {
+  journey: { contractVersion: 2, arrivalRadiusMetres: 50, maximumPositionAgeMs: 60000, captureTimeoutMs: 12000, conversationMaximumCharacters: 60 },
   presentation: { sampleMode: true },
   centres: [{ code: "centre-1", name: { en: "Community collection centre" } }],
   categories: [{ code: "TABLET", name: { en: "Tablet" } }],
@@ -440,6 +441,7 @@ describe("connected Circa journeys", () => {
     expect(
       screen.queryByRole("button", { name: "Share location" }),
     ).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Message Circa assistant")).toHaveAttribute("maxlength", "60");
     await user.type(
       screen.getByLabelText("Message Circa assistant"),
       "Why location?",

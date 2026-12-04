@@ -19,20 +19,31 @@ passed; runtime allocations and joint customer acceptance remain gated.
 
 Circa is the connected customer storefront for Nodics Waste, Location, Profile,
 Media, Copilot, Loyalty and Commerce. The local sample runs at
-http://localhost:3600 and keeps customer state in the owning backend services.
+https://localhost:3600 and keeps customer state in the owning backend services.
 
 ## Run and verify
 
 Start the Kickoff runtimes described in the [Circa backend setup guide](../../nodics.kickoff/modules/circa.ewaste/README.md),
-then run `npm install` and `npm run dev -- --host 127.0.0.1 --port 3600` here.
+then run `npm install` here. For Native Local browser sign-in, launch
+`npm run dev -- --host localhost` with the backend's existing
+`NODICS_HTTPS_KEY_FILE` and `NODICS_HTTPS_CERT_FILE` and trust the issuing
+certificate in the browser. Set the existing Profile proxy target
+`VITE_CIRCA_PROFILE_TARGET=https://localhost:4301` and give Node that issuer
+through `NODE_EXTRA_CA_CERTS`.
+Set `VITE_CIRCA_PORT` in both launch environments when selecting a different
+development port for the Local sample.
 Run `npm run verify` for types, interaction checks and the production build.
 The live browser checks require the connected local sample services.
 
 The permanent local Telegram Mini App address is
 `https://telegram-circa-local.nodics.dev/telegram`. Route this hostname through
-a named Cloudflare Tunnel to `http://127.0.0.1:3600`, preserving `/telegram`
-and the `/nodics` API paths. The Vite host allowlist and Kickoff Local CORS
-configuration allow this exact hostname. DNS, the running tunnel connector,
+a named Cloudflare Tunnel to `https://localhost:3600` when Vite terminates
+TLS. Set the existing connector's `originRequest.caPool` to the issuing CA
+and `originRequest.originServerName` to `localhost`. Preserve
+`/telegram`, the public hostname and the `/nodics` API paths. Vite uses the eWaste-generated default for its
+host allowlist. For another deployment, set `VITE_CIRCA_TELEGRAM_ORIGIN` to the
+same exact origin in both frontend and backend launch environments. DNS, the
+running tunnel connector,
 and the Telegram bot's launch URL must also be configured before it is live.
 The local frontend, backend services and tunnel must remain running. Keep tunnel
 credentials outside the repository and do not commit connector tokens.
