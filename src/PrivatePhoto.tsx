@@ -1,3 +1,4 @@
+/** @file Render only the current owner-authorized Media identity for the signed session. */
 import { publishedArtwork } from "./cms";
 import { useEffect, useState } from "react";
 import { API, request, type Session } from "./api";
@@ -33,18 +34,18 @@ export function PrivatePhoto({
     );
     setFailed(false);
     if (record.metadata.photo?.code)
-      void request<{ url?: string; mimeType?: string; contentBase64?: string }>(
+      void request<{ code?: string; mimeType?: string; contentBase64?: string }>(
         `${API}/${kind}/${encodeURIComponent(record.code)}/photo`,
         session,
       )
         .then((photo) => {
           if (!active) return;
           if (
+            photo.code === record.metadata.photo?.code &&
             photo.contentBase64 &&
             /^image\/(jpeg|png|webp|svg\+xml)$/.test(photo.mimeType || "")
           )
             setSrc(`data:${photo.mimeType};base64,${photo.contentBase64}`);
-          else if (photo.url) setSrc(publishedArtwork(photo.url));
           else setFailed(true);
         })
         .catch(() => {

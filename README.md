@@ -473,3 +473,7 @@ evidence and denied workspace reads retain an error and retry, not empty choices
 Profile continues to enforce membership, session and revision checks on switching.
 Older runtime leases without the field remain unknown until the normal deployment
 lifecycle refreshes owner metadata; do not enable the membership API for UI repair.
+
+### Evidence previews
+
+An item with a Media code uses its authorized photo request. The returned Media code must match the selected evidence before rendering supported bytes. A missing, denied or different record must not fall back to the public artwork URL.
