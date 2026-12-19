@@ -31,5 +31,17 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Audit production dependencies
+        run: npm audit --omit=dev
       - name: Run repository verification
         run: npm run verify
+
+  promotion:
+    name: ${{ github.event_name == 'push' && github.ref == 'refs/heads/development' && 'Nodics development verified' || 'Nodics verification summary' }}
+    needs: verify
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Require successful verification on every Node version
+        run: test "${{ needs.verify.result }}" = success

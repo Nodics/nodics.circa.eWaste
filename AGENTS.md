@@ -40,3 +40,17 @@ CMS-importable documentation belong to their backend documentation owners.
 Link to that canonical content rather than copying it here. Before retiring or
 moving guidance, preserve its technical detail and update all references;
 historical test statements are not current acceptance evidence.
+
+## Change and promotion checks
+
+Apply the eight Nodics verification principles to human and AI changes.
+Trace owners and consumers first. Change affected code, configuration readers,
+fixtures, tests and docs together. Review dependency APIs, clean installation
+and production advisories. Use this repository's workflow commands locally.
+Install the nTooling pre-push check from a trusted Framework root with
+`npm run release:check -- --install-hook --repository=/absolute/path/to/checkout`.
+Fix failures at the owner. Never bypass a hook, suppress an audit, loosen a
+permission or weaken a test. Check scheduled dependency reports where applicable.
+Push development first. Only fast-forward master separately to the exact current
+remote development commit after its GitHub push matrix succeeds. Record scope,
+checks and gaps. Missing evidence blocks promotion.
