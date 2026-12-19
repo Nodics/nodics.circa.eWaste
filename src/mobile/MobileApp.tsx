@@ -106,8 +106,7 @@ export function MobileApp({
     [loading, setLoading] = useState(false),
     [error, setError] = useState("");
   const [reload, setReload] = useState(0);
-  const [signingOut, setSigningOut] = useState(false),
-    [logoutError, setLogoutError] = useState("");
+  const [signingOut, setSigningOut] = useState(false);
   const content = useRef<HTMLDivElement>(null);
   const activeTab = useRef(tab);
   activeTab.current = tab;
@@ -478,7 +477,7 @@ export function MobileApp({
                 <div className="mobile-account-art">
                   <UserRound size={32} />
                 </div>
-                <CustomerAuthentication
+                {signingOut ? <p role="status">Signing out…</p> : <CustomerAuthentication
                   sample={experience.presentation.sampleMode === true}
                   onLogin={async (value) => {
                     await onLogin(value);
@@ -497,7 +496,7 @@ export function MobileApp({
                           : "home",
                       );
                   }}
-                />
+                />}
                 <div className="mobile-trust">
                   <ShieldCheck size={19} />
                   <p>
@@ -513,20 +512,20 @@ export function MobileApp({
                   setInitialTarget(readWasteSelection(true) || undefined);
                   setTab("submissions");
                 }}/>
-                {logoutError && <MobileNotice>{logoutError}</MobileNotice>}
                 <button
                   className="mobile-secondary"
                   disabled={signingOut}
                   onClick={async () => {
                     setSigningOut(true);
-                    setLogoutError("");
+                    setSessionNotice("");
+                    const revocation = endSession();
+                    onLogout();
                     try {
-                      await endSession();
-                      onLogout();
-                      setTab("home");
+                      await revocation;
+                      if (activeTab.current === "account") setTab("home");
                     } catch {
-                      setLogoutError(
-                        "Sign-out could not finish. Check your connection and try again.",
+                      setSessionNotice(
+                        "Browser access was cleared, but server sign-out could not be confirmed. Sign in again to manage the server session.",
                       );
                     } finally {
                       setSigningOut(false);

@@ -217,6 +217,22 @@ it("restores the earlier URL item after actual Back through Account unmounts and
   }
 });
 
+it("removes the private account even when Profile cannot confirm sign-out", async () => {
+  function Harness() {
+    const [session, setSession] = useState<Session | null>({ loginId: "customer", token: "token" });
+    return <MobileApp session={session} experience={experience} host={host} onLogin={setSession} onLogout={() => setSession(null)} />;
+  }
+  api.endSession.mockRejectedValueOnce(new Error("unconfirmed"));
+  const user = userEvent.setup();
+  render(<Harness />);
+  await user.click(screen.getByRole("button", { name: "Account" }));
+  await user.click(await screen.findByRole("button", { name: "Sign out" }));
+  expect(await screen.findByText(/server sign-out could not be confirmed/)).toBeVisible();
+  expect(screen.queryByRole("button", { name: "Sign out" })).toBeNull();
+  expect(screen.getByRole("button", { name: "Sign in for this item" })).toBeVisible();
+  expect(api.endSession).toHaveBeenCalledTimes(1);
+});
+
 it("preserves the requested item across shared sign-in", async () => {
   function Harness() {
     const [session, setSession] = useState<Session | null>(null);

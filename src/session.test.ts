@@ -60,11 +60,25 @@ it("a late restore cannot resurrect a signed-out session", async () => {
   expect(await pending).toBeNull();
   expect(readSession()).toBeNull();
 });
+it.each([
+  { result: true },
+  { code: "SUC_AUTH_00000", result: false },
+  { code: "SUC_AUTH_00000", result: true, failed: true },
+  { code: "SUC_AUTH_00000", result: true, data: false },
+])("does not treat an uncertain logout as confirmed: %j", async receipt => {
+  saveSession({ token: "access", loginId: "customer" });
+  const transport = vi.fn().mockResolvedValue(new Response(JSON.stringify(receipt)));
+  vi.stubGlobal("fetch", transport);
+  await expect(endSession()).rejects.toThrow();
+  expect(readSession()).toBeNull();
+  expect(transport).toHaveBeenCalledTimes(1);
+});
+
 it("logout clears memory and revokes the customer cookie session", async () => {
   saveSession({ token: "access", loginId: "customer" });
   const fetcher = vi.fn(async (_url: string) => ({
     ok: true,
-    json: async () => ({ result: true }),
+    json: async () => ({ code: "SUC_AUTH_00000", result: true }),
   }));
   vi.stubGlobal("fetch", fetcher);
   await endSession();

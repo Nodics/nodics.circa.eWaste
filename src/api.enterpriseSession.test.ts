@@ -142,7 +142,7 @@ describe("Profile-owned Enterprise session", () => {
   });
   it("revokes Employee cookies with current context while clearing browser admission immediately", async () => {
     csrf(); saveSession(current); document.cookie = "nodics_customer_csrf=customer; path=/";
-    const fetch = vi.spyOn(globalThis, "fetch").mockResolvedValue(response({ signedOut: true }));
+    const fetch = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(JSON.stringify({ code: "SUC_AUTH_00000", result: true })));
     const signingOut = endSession(); expect(readSession()).toBeNull(); expect(enterpriseSessionHint()).toBeNull(); await signingOut;
     expect(fetch).toHaveBeenCalledExactlyOnceWith("/nodics/profile/v0/employee/browser/logout", expect.objectContaining({
       headers: { "Content-Type": "application/json", "x-enterprise-code": current.enterpriseCode, "x-csrf-token": "employee/csrf" }, body: "{}",

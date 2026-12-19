@@ -1,5 +1,6 @@
 /** Circa's typed rendering boundary for the canonical CMS Online page contract. */
 import { useEffect, useState } from "react";
+import { unwrap } from "./api";
 
 export type Content = Record<string, unknown>;
 export type Section = {
@@ -73,7 +74,9 @@ export async function loadPublishedPage(
   if (!response.ok)
     throw new Error("Published website content is temporarily unavailable.");
   const envelope = await response.json();
-  const data = envelope.result;
+  if (!envelope || !Object.hasOwn(envelope, "result"))
+    throw new Error("Published website content has an incompatible contract.");
+  const data = unwrap<typeof envelope.result>(envelope);
   if (
     !data ||
     data.contractVersion !== 0 ||

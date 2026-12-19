@@ -419,7 +419,9 @@ export function unwrap<T>(value: unknown): T {
   let item = value as Record<string, unknown>;
   for (let i = 0; i < 6 && item && !Array.isArray(item); i++) {
     if (
-      item.success === false ||
+      item.success === false || item.failed === true || item.acknowledged === false ||
+      item.error || (item.errors !== undefined && (!Array.isArray(item.errors) || item.errors.length)) ||
+      (item.data !== undefined && item.result !== undefined) ||
       (typeof item.code === "string" && item.code.startsWith("ERR_"))
     )
       throw new ApiError("The owner response could not be confirmed.");
@@ -551,6 +553,8 @@ export async function request<T>(
     clearTimeout(timer);
     options.signal?.removeEventListener("abort", cancel);
   }
+  if (envelope == null)
+    throw new ApiError("The owner response could not be confirmed.");
   if (
     !response.ok ||
     envelope.success === false ||
@@ -565,6 +569,10 @@ export async function request<T>(
         `Request failed (${response.status}). Please try again.`,
       envelope.code,
     );
+  if ((path === "/nodics/profile/v0/employee/browser/logout" ||
+       path === "/nodics/profile/v0/customer/browser/logout") &&
+      (envelope.code !== "SUC_AUTH_00000" || envelope.result !== true))
+    throw new ApiError("Profile could not confirm sign-out.");
   return unwrap<T>(envelope);
 }
 

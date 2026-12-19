@@ -152,6 +152,13 @@ not actual payment, persistence, device or installed-runtime acceptance.
 
 ## Enterprise Sessions And Account
 
+On web and mobile, clear the local account when signing out. Profile alone
+confirms revocation with its authentication success code and a true result.
+If the acknowledgement is missing, keep private data hidden and guide the
+participant to sign in again. Do not repeat the request or switch cookie
+namespaces. When customizing the account view, keep the status visible in
+the signed-out screen. See `session.test.ts` and `mobile/MobileApp.link.test.tsx`.
+
 Enterprise sign-in, cookie restore and accepted membership switching confirm the
 original Employee bearer through Profile's existing `/identity/scopes/me` self-read.
 Its `enterprise: { code, displayName }` must match the selected signed Enterprise;

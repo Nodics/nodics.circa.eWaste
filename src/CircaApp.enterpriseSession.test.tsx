@@ -17,7 +17,7 @@ beforeEach(() => {
     if (path.endsWith("/employee/browser/restore") || path.endsWith("/employee/browser/authenticate"))
       return response({ authToken: session.token, loginId: session.loginId });
     if (path.endsWith("/identity/scopes/me")) return response({ principalCode: "staff", principalType: "human", scopes: [], deniedScopes: [], enterprise: { code: "company", displayName: "Canonical Company" } });
-    if (path.endsWith("/employee/browser/logout")) return response({ signedOut: true });
+    if (path.endsWith("/employee/browser/logout")) return new Response(JSON.stringify({ code: "SUC_AUTH_00000", result: true }));
     if (path.endsWith("/experience")) return response({ presentation: {}, centres: [], categories: [], itemTypes: [] });
     if (path.endsWith("/marketplace")) return response({ assets: [], coupons: [] });
     if (path === "/nodics/loyaltyApi/v0/participant/wallet") return response({ owner: { ownerType: "ENTERPRISE", ownerCode: "company" }, wallet: null, balances: [], entries: [] });

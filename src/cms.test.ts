@@ -19,6 +19,12 @@ function delivery(components: unknown[]) {
 }
 afterEach(() => vi.unstubAllGlobals());
 describe("published Circa page boundary", () => {
+  it("rejects a failed reply even when it contains a valid published page", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => ({
+      ok: true, json: async () => ({ ...delivery([component("first", 1)]), failed: true }),
+    })));
+    await expect(loadPublishedPage("/")).rejects.toThrow();
+  });
   it("uses the published section ordering without forwarding customer credentials", async () => {
     const fetcher = vi
       .fn()
