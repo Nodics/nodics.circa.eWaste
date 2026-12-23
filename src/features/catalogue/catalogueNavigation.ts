@@ -54,15 +54,18 @@ export function readCatalogueQuery(
     : 12;
   return value;
 }
+/** Build query parameters for the current catalogue selection. */
 export function catalogueParams(query: CatalogueQuery) {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(query))
     if (value !== "") params.set(key, String(value));
   return params;
 }
+/** Choose the shop or coupon route from the offer kind. */
 export function cataloguePath(kind: Offer["kind"]) {
   return kind === "ASSET" ? "/shop" : "/coupons";
 }
+/** Build a detail link for the selected product. */
 export function productHref(
   offer: Pick<Offer, "code" | "kind">,
   query?: CatalogueQuery,
@@ -72,6 +75,7 @@ export function productHref(
   return `${cataloguePath(offer.kind)}/${encodeURIComponent(offer.code)}${query ? "?" + catalogueParams(query) : ""}`;
 }
 
+/** Read the selected mobile catalogue or return null for an unsupported shop. */
 export function readMobileCatalogue(url = new URL(window.location.href)) {
   const shop = url.searchParams.get("shop");
   if (shop !== "assets" && shop !== "coupons") return null;

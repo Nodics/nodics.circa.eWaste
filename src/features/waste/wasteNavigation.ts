@@ -49,6 +49,7 @@ export function readWasteQuery(
   if (listingPageSizes.some((size) => size === limit)) query.limit = limit;
   return query;
 }
+/** Read the waste selection from the URL for the active layout. */
 export function readWasteSelection(mobile: boolean): WasteSelection | null {
   const url = new URL(window.location.href);
   const resource = mobile
@@ -69,6 +70,7 @@ export function readWasteSelection(mobile: boolean): WasteSelection | null {
   }
   return codePattern.test(code) ? { resource, code } : null;
 }
+/** Encode the selected waste context for navigation. */
 export function wasteQueryParams(query: WasteQuery): URLSearchParams {
   const params = new URLSearchParams();
   Object.entries(query).forEach(([key, value]) => {

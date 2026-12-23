@@ -87,6 +87,7 @@ export type AccountDetailSection = Exclude<
   "items" | "overview"
 >;
 
+/** Resolve the requested account section from browser navigation. */
 export function readAccountSection(
   mobile = false,
   url = new URL(window.location.href),
@@ -137,6 +138,7 @@ export function accountHref(
   return url.pathname + url.search + url.hash;
 }
 
+/** Present the shopper’s account destinations and sign-out action. */
 export function AccountMenu({ path }: { path: string }) {
   return (
     <HeaderPopover

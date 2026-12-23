@@ -73,6 +73,7 @@ export const carbonPage = {
 export const manifestCode = "bundle:" + "a".repeat(64);
 export const operationCode = "bundle-operation:" + "b".repeat(64);
 export const digest = "c".repeat(64);
+/** Build fixture evidence for a submitted bundle manifest. */
 export function manifestReceipt(command: ManifestCommand) {
   return {
     ...command,
@@ -83,6 +84,7 @@ export function manifestReceipt(command: ManifestCommand) {
     components: [...command.components].reverse(),
   };
 }
+/** Model a published listing receipt tied to the fixture command. */
 export function publishedReceipt(command: Record<string, unknown>) {
   return {
     listingContextRef: command.listingContextRef,
@@ -104,6 +106,7 @@ export function publishedReceipt(command: Record<string, unknown>) {
       : {}),
   };
 }
+/** Model a gift receipt retaining the fixture command details. */
 export function giftReceipt(command: Record<string, unknown>) {
   return {
     ...command,

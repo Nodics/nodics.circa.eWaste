@@ -6,6 +6,7 @@ import { nameOf, type Centre } from "../api";
 import type { JourneyHost } from "../channels/journeyHost";
 import { formatCentreDistance } from "../map/sortCentresByDistance";
 
+/** Render the mobile title and navigation actions. */
 export function MobileHeader({ title, back, action, branding, scrolled = false, onHome }: { title: string; back?: () => void; action?: ReactNode; branding?: Content; scrolled?: boolean; onHome?: () => void }) {
   return <header className={`mobile-header ${back ? 'mobile-header-journey' : ''} ${scrolled ? 'is-scrolled' : ''}`}>
     {back ? <>
@@ -19,9 +20,11 @@ export function MobileHeader({ title, back, action, branding, scrolled = false, 
     <div className="mobile-header-action">{action || <span className="mobile-header-spacer"/>}</div>
   </header>;
 }
+/** Present feedback for the current mobile operation. */
 export function MobileNotice({ children, retry }: { children: ReactNode; retry?: () => void }) {
   return <div className="mobile-notice" role="alert"><p>{children}</p>{retry && <button className="mobile-text" onClick={retry}>Try again</button>}</div>;
 }
+/** Ask for confirmation before leaving the current journey. */
 export function LeaveDialog({ open, onStay, onLeave }: { open: boolean; onStay: () => void; onLeave: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => { if (open) dialog.current?.showModal(); else dialog.current?.close(); }, [open]);
@@ -32,6 +35,7 @@ export function LeaveDialog({ open, onStay, onLeave }: { open: boolean; onStay: 
     <button className="mobile-secondary" onClick={onLeave}>Discard changes</button>
   </dialog>;
 }
+/** Show collection centre details and the available selection actions. */
 export function CentreCard({ centre, host, choose, disabled }: { centre: Centre; host: JourneyHost; choose?: () => void; disabled?: boolean }) {
   const position = centre.location || centre;
   const located = Number.isFinite(position.latitude) && Number.isFinite(position.longitude);

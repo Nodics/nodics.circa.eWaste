@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv, type Plugin, type ViteDevServer } from "vite";
 import storefrontPort from "./storefront-port.generated.json";
 
+/** Read the development certificate and key for the local HTTPS server. */
 export function loadBrowserTls(env: Record<string, string>) {
   const keyPath = env.NODICS_HTTPS_KEY_FILE?.trim();
   const certificatePath = env.NODICS_HTTPS_CERT_FILE?.trim();

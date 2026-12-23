@@ -325,7 +325,7 @@ export type Experience = {
   itemTypes: ItemType[];
   centres: Centre[];
 };
-// Earlier journey responses omitted the field and accepted 1,500 characters.
+/** Use the journey limit when supplied and fall back to the earlier 1,500 characters. */
 export function conversationMessageLimit(experience?: Experience | null): number {
   return experience?.journey?.conversationMaximumCharacters ?? 1500;
 }
@@ -409,6 +409,7 @@ export type Market = { assets: Offer[]; coupons: Offer[] };
 /** EMPLOYEE is transient personal-participation proof, never an admitted Circa session. */
 export type Session = { token: string; loginId: string; kind?: "CUSTOMER" | "EMPLOYEE" | "ENTERPRISE"; enterpriseCode?: string; enterpriseDisplayName?: string | null };
 export type EnterpriseSession = Session & { kind: "ENTERPRISE"; enterpriseCode: string };
+/** Identify an Enterprise session before enabling employee operations. */
 export function isEnterpriseSession(session?: Session | null): session is EnterpriseSession {
   return session?.kind === "ENTERPRISE";
 }
@@ -455,6 +456,7 @@ export function isCustomerIdentityError(cause: unknown): boolean {
     "ERR_MEDIA_CUSTOMER_REQUIRED",
   ].includes(cause.code || "");
 }
+/** Send a request to the selected Circa endpoint and surface failed responses. */
 export async function request<T>(
   path: string,
   session?: Session | null,
@@ -614,6 +616,7 @@ export function readSession(): Session | null {
   sessionStorage.removeItem("circa.session");
   return memorySession;
 }
+/** Keep the confirmed session in memory and store only the optional Enterprise hint. */
 export function saveSession(session: Session | null) {
   if (session?.kind === "EMPLOYEE" || isEnterpriseSession(session) && !/^[A-Za-z0-9_.:@|-]{1,200}$/.test(session.enterpriseCode || ""))
     throw new ApiError("The session could not be confirmed.");
@@ -773,17 +776,21 @@ export async function switchEnterpriseSession(current: EnterpriseSession, select
   if (next.loginId !== current.loginId || generation !== sessionGeneration) throw new ApiError("Enterprise switching could not be confirmed. Sign in again.");
   return next;
 }
+/** Create an operation identifier for a submitted command. */
 export function commandKey(): string {
   return crypto.randomUUID();
 }
+/** Choose a display name for a Circa record. */
 export function nameOf(value?: { en?: string } | string): string {
   return typeof value === "string" ? value : value?.en || "";
 }
+/** Resolve a photo for the selected record. */
 export function photoOf(asset: {
   metadata?: { photo?: { url?: string } };
 }): string {
   return asset.metadata?.photo?.url || "/media/asset-laptop.svg";
 }
+/** Format a journey status for the participant. */
 export function statusLabel(status: string): string {
   return (
     {
@@ -800,6 +807,7 @@ export function statusLabel(status: string): string {
   );
 }
 
+/** Extract the original reward from the supplied outcome. */
 export function originalRewardOf(asset: Asset): string | number {
   const settlement = asset.metadata.rewardSettlement;
   const confirmed = asset.metadata.confirmedReward;

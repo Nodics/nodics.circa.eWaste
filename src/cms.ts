@@ -23,9 +23,11 @@ const renderers = new Set(
     "wasteWorkspace",
   ].map((name) => `circa.${name}`),
 );
+/** Read a text value from the current published content. */
 export function contentText(content: Content | undefined, key: string): string {
   return typeof content?.[key] === "string" ? (content[key] as string) : "";
 }
+/** Collect the nested content records for a section. */
 export function contentItems(
   content: Content | undefined,
   key: string,
@@ -37,6 +39,7 @@ export function contentItems(
       )
     : [];
 }
+/** Read the list of text values configured for a section. */
 export function contentStrings(
   content: Content | undefined,
   key: string,
@@ -46,6 +49,7 @@ export function contentStrings(
     ? values.filter((v): v is string => typeof v === "string")
     : [];
 }
+/** Resolve a Media reference for public display. */
 export function publicMedia(code: string): string {
   if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,255}$/.test(code)) return "";
   return `/nodics/media/v0/content/${encodeURIComponent(code)}`;
@@ -112,6 +116,7 @@ export async function loadPublishedPage(
     sections: sections.sort((a, b) => a.index - b.index),
   };
 }
+/** Load published page content for the active journey. */
 export function usePublishedPage(path: string, revision: number) {
   const [page, setPage] = useState<PublishedPage | null>(null);
   const [error, setError] = useState("");

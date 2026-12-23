@@ -4,8 +4,10 @@ import { nameOf, type Session } from "../../api";
 import { PrivatePhoto } from "../../PrivatePhoto";
 import type { WasteCopy, WasteItem } from "./wasteTypes";
 
+/** Resolve the label displayed for a waste selection. */
 export const wasteName = (item: WasteItem) =>
   item.descriptor.identity.name || "Your item";
+/** Format a journey date for the participant. */
 export const displayDate = (value?: string | number | null) =>
   value && Number.isFinite(new Date(value).getTime())
     ? new Date(value).toLocaleDateString("en-GB", {
@@ -14,6 +16,7 @@ export const displayDate = (value?: string | number | null) =>
         year: "numeric",
       })
     : null;
+/** Display a readable label or show that an unknown value has not been established. */
 export const readable = (value?: string | null) =>
   !value || value === "UNKNOWN"
     ? "Not established"
@@ -56,6 +59,7 @@ export function WastePhoto({
     </div>
   );
 }
+/** Present the current waste journey status. */
 export function WasteStatus({ item }: { item: WasteItem }) {
   return (
     <span className={`waste-status waste-tone-${item.status.tone}`}>

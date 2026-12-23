@@ -18,6 +18,7 @@ const Group = createContext<{
   setOpenId: Dispatch<SetStateAction<string | null>>;
 } | null>(null);
 
+/** Coordinate the header popovers and their active selections. */
 export function HeaderPopoverGroup({ children }: { children: ReactNode }) {
   const [openId, setOpenId] = useState<string | null>(null);
   return (

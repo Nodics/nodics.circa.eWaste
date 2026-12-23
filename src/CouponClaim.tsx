@@ -2,6 +2,7 @@ import { useState } from "react";
 import { API, request, type Session } from "./api";
 import { ReviewDialog } from "./ReviewDialog";
 type Merchant = { code: string; label: string; mode: string };
+/** Present the selected coupon and its claim action. */
 export function CouponClaim({
   code,
   session,

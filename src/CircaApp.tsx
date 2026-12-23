@@ -103,6 +103,7 @@ function ErrorNotice({ error, retry }: { error: string; retry?: () => void }) {
     </div>
   ) : null;
 }
+/** Collect customer credentials and pass the resulting session to the caller. */
 export function Login({
   onClose,
   onLogin,
@@ -644,6 +645,7 @@ function WalletPage({
     </main>
   );
 }
+/** Present the active transaction and its available shopper actions. */
 export function TransactionPage({
   offer,
   session,
@@ -667,6 +669,7 @@ export function TransactionPage({
   return <CommercePurchase offer={offer} session={session} onLogin={onLogin} onComplete={onComplete} accountUrl={accountUrl} host={host} onBack={onBack} />;
 }
 
+/** Coordinate the Circa session, current journey and mobile navigation. */
 export function CircaApp() {
   const [path, setPath] = useState(window.location.pathname),
     [session, setSession] = useState<Session | null>(readSession),

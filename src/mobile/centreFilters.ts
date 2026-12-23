@@ -3,6 +3,7 @@ import { centreDistanceMetres, type MapPosition } from '../map/sortCentresByDist
 
 export type CentreFilters = { search: string; city: string; country: string; type: string; operator: string; service: string; category: string; radius: string; sort: string };
 export const emptyCentreFilters: CentreFilters = { search: '', city: '', country: '', type: '', operator: '', service: '', category: '', radius: '', sort: 'name' };
+/** Check that a centre has a usable position for map display. */
 export const hasCentrePosition = (centre: Centre) => centreDistanceMetres(centre, { latitude: 0, longitude: 0 }) !== null;
 
 /** Intersects published centre facets; missing acceptance or coordinates never imply a match. */

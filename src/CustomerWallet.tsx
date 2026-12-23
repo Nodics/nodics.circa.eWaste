@@ -89,6 +89,7 @@ export function CustomerWallet({
   );
 }
 
+/** Show the participant’s wallet in the application header. */
 export function HeaderWallet({
   wallet,
   error,

@@ -55,6 +55,7 @@ export type CompositionInstruction =
   | { mode: "GIFT"; operationKey: string; recipientRef: BundleOwner }
   | { mode: "FIXED" | "AUCTION"; operationKey: string; terms: ListingTerms };
 export type BundleReference = { manifestKey: string };
+/** Construct the reference used to identify the selected bundle. */
 export const bundleReference = (value: unknown): value is BundleReference =>
   !!value &&
   typeof value === "object" &&
@@ -185,6 +186,7 @@ function boolean(value: unknown): boolean {
   if (typeof value !== "boolean") return fail();
   return value;
 }
+/** Compare the supplied ownership evidence with the expected bundle owner. */
 export function sameOwner(value: unknown, owner: BundleOwner): boolean {
   if (!value || typeof value !== "object") return false;
   const row = value as Record<string, unknown>;
@@ -194,6 +196,7 @@ export function sameOwner(value: unknown, owner: BundleOwner): boolean {
     row.code === owner.code
   );
 }
+/** Reject incomplete or inconsistent bundle owner details. */
 export function validateOwner(owner: BundleOwner, session: Session) {
   if (
     owner.module !== "profile" ||
@@ -222,9 +225,11 @@ export function decimal(value: unknown, scale: number): string {
     return fail();
   return value;
 }
+/** Find a nonzero digit in a previously validated decimal quantity. */
 export function positive(value: string): boolean {
   return /[1-9]/.test(value);
 }
+/** Check the requested quantity against the available balance. */
 export function withinAvailable(
   quantity: string,
   available: string,
@@ -311,6 +316,7 @@ export async function readCarbonHoldings(
     (row) => row.lotCode,
   );
 }
+/** Validate a selected certificate and build its bundle component. */
 export function certificateComponent(row: CertificateSelection): Component {
   identifier(row.code);
   integer(row.revision);
@@ -321,6 +327,7 @@ export function certificateComponent(row: CertificateSelection): Component {
     expectedRevision: row.revision,
   };
 }
+/** Validate the selected carbon amount and build its bundle component. */
 export function carbonComponent(row: CarbonLot, quantity: string): Component {
   if (
     row.state !== "REALIZED" ||
@@ -339,6 +346,7 @@ export function carbonComponent(row: CarbonLot, quantity: string): Component {
     unitOfMeasure: row.unitOfMeasure,
   };
 }
+/** Validate and normalize the context for a listing. */
 export function listingContext(value: ListingContext): ListingContext {
   const row = object(value),
     ref = object(row.listingContextRef),
@@ -418,6 +426,7 @@ export async function readCompositionContext(
     },
   };
 }
+/** Read and check the proposed listing terms. */
 export function listingTerms(
   context: ListingContext,
   mode: "FIXED" | "AUCTION",

@@ -7,6 +7,7 @@ import { EnvironmentalImpactCard } from "../submission/EnvironmentalImpactCard";
 import "./catalogue.css";
 import { offerValidity } from "./offerValidity";
 
+/** Convert an internal label into readable text. */
 export const humanize = (value?: string | null) =>
   !value || value === "UNKNOWN"
     ? "Not established"
@@ -149,6 +150,7 @@ export function ProductGallery({ offer }: { offer: Offer }) {
     </div>
   );
 }
+/** Present the selected product and its available offer details. */
 export function ProductSummary({
   offer,
   quick = false,
