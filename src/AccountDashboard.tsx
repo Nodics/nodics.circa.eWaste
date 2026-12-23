@@ -300,6 +300,7 @@ export function AccountDashboard({
                   {states.map((state, index) => (
                     <a
                       key={state.code}
+                      aria-label={`${state.label} ${number(state.count)}`}
                       href={href({ status: state.code })}
                       onClick={openItems(href({ status: state.code }))}
                     >
@@ -337,6 +338,7 @@ export function AccountDashboard({
                 {assetStates.map((state) => (
                   <a
                     key={state.code}
+                    aria-label={`${state.label} ${state.count}`}
                     href={href({ view: "assets", status: state.code })}
                     onClick={openItems(
                       href({ view: "assets", status: state.code }),

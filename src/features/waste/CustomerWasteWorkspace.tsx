@@ -504,6 +504,7 @@ export function CustomerWasteWorkspace({
                 {data.statuses.map((value) => (
                   <button
                     key={value.code}
+                    aria-label={`${value.label} ${value.count}`}
                     aria-pressed={query.status === value.code}
                     onClick={() =>
                       update({ ...query, status: value.code, page: 1 })
