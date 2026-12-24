@@ -23,8 +23,9 @@ https://localhost:3600 and keeps customer state in the owning backend services.
 
 ## Run and verify
 
-Start the Kickoff runtimes described in the [Circa backend setup guide](../../nodics.kickoff/modules/circa.ewaste/README.md),
-then run `npm install` here. For Native Local browser sign-in, launch
+For connected use, start your project's selected receivers. Kickoff is the
+[reference deployment](../../nodics.kickoff/modules/circa.ewaste/README.md).
+Run `npm ci` in this frontend checkout. For Native Local browser sign-in, launch
 `npm run dev -- --host localhost` with the backend's existing
 `NODICS_HTTPS_KEY_FILE` and `NODICS_HTTPS_CERT_FILE` and trust the issuing
 certificate in the browser. Set the existing Profile proxy target
@@ -188,9 +189,9 @@ role hierarchy and full WCMS page-composition publishing remain deployment work.
 
 Keep frontend contributor guidance in this README and source-near READMEs, not a
 separate `docs/` tree. Published product guides belong to
-[the eWaste documentation owner](../../nodics.ai/nodics.accelerators/modules/waste/modules/eWaste/README.md);
-Circa sample setup and customer-specific journeys belong to
-[the Circa backend module](../../nodics.kickoff/modules/circa.ewaste/README.md).
+[the eWaste owner](../../nodics.ai/nodics.accelerators/modules/waste/modules/eWaste/README.md),
+which also coordinates standard Circa checks. Each customer supplies its selections.
+See the [reference inputs](../../nodics.kickoff/modules/circa.ewaste/README.md).
 
 Frontend contributor guidance for purchase history, coupon evidence, order-review
 recovery, eWaste boundaries and safe customization is in
@@ -427,8 +428,9 @@ Mobile centre discovery refreshes from the backend on each screen mount and visi
 
 `npm run test:live:mobile-catalogue-contract` checks the two mobile hosts against
 isolated owner fixtures at 320, 390, 768 and 1440 pixels. All owner requests are
-terminated by the fixture; artwork is read from the existing module `/data` pack.
-It is deliberately distinct from the native retained-data runner below.
+handled by the test. Four in-memory SVGs exercise image loading and layout
+without a backend checkout. Only the retained-data runner below checks published
+customer imagery.
 
 With the existing native backend and this frontend running, execute
 `npm run test:live:retained-data`. `CIRCA_SITE_URL` selects a loopback HTTP origin;

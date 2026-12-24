@@ -9,14 +9,20 @@ import { installReadOnlyGuard, localAcceptanceOrigin } from "./support/read-only
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const base = localAcceptanceOrigin(process.env.CIRCA_SITE_URL || "http://127.0.0.1:3600");
 const out = path.resolve(process.env.CIRCA_MOBILE_CATALOGUE_EVIDENCE || path.join(root, "test-results/mobile-catalogue-contract"));
-const artworkRoot = path.resolve(root, "../../nodics.kickoff/modules/circa.ewaste/data/sample-v001/content/assets/circa-media/files");
+// Four distinct inert test responses. Keep catalogue and hero aspect ratios separate.
+// The pixel check below must detect a missing image or a single flat placeholder.
 const media = new Map();
-for (const [code, file] of [
-  ["circa-asset-laptop", "asset-laptop.svg"],
-  ["circa-coupon-market", "coupon-market.svg"],
-  ["circa-hero-circular-value", "circa-hero-circular-value.png"],
-  ["circa-hero-second-life", "circa-hero-second-life.png"],
-]) media.set(code, { body: await fs.readFile(path.join(artworkRoot, file)), contentType: file.endsWith(".svg") ? "image/svg+xml" : "image/png" });
+for (const [code, width, from, to] of [
+  ["circa-asset-laptop", 480, "#315472", "#e9f7ff"],
+  ["circa-coupon-market", 480, "#44532b", "#ddeb7e"],
+  ["circa-hero-circular-value", 800, "#286646", "#bdf7b0"],
+  ["circa-hero-second-life", 800, "#615086", "#ead0ff"],
+]) {
+  const body = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="320">
+    <defs><linearGradient id="colors"><stop stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs>
+    <rect width="100%" height="100%" fill="url(#colors)"/></svg>`;
+  media.set(code, { body, contentType: "image/svg+xml" });
+}
 
 const API = "/nodics/eWaste/v0";
 const APP = "/nodics/eWaste/v0";
@@ -318,7 +324,7 @@ try {
       }
     }
   }
-  await fs.writeFile(path.join(out, "result.json"), JSON.stringify({ passed: true, kind: "ISOLATED_MOBILE_CATALOGUE_BROWSER_CONTRACT", retainedDataAcceptance: false, nativeClientAcceptance: false, fixtureArtwork: "circa.ewaste module/data public asset-laptop.svg (read only)", results }, null, 2));
+  await fs.writeFile(path.join(out, "result.json"), JSON.stringify({ passed: true, kind: "ISOLATED_MOBILE_CATALOGUE_BROWSER_CONTRACT", retainedDataAcceptance: false, nativeClientAcceptance: false, fixtureArtwork: "Four in-memory catalogue and hero SVG fixtures", results }, null, 2));
   console.log(`Evidence: ${out}`);
 } finally {
   await browser.close();
